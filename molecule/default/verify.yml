@@ -12,3 +12,12 @@
         that:
           - clever_result.rc == 0
         success_msg: "All tests passed"
+      when: lookup('env', 'clever_tools_version') == "latest"
+
+    - name: Linux | Verify commands outputs
+      ansible.builtin.assert:
+        that:
+          - clever_result.rc == 0
+          - lookup('env', 'clever_tools_version') in clever_result.stdout
+        success_msg: "All tests passed"
+      when: lookup('env', 'clever_tools_version') != "latest"
