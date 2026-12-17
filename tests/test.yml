@@ -1,6 +1,6 @@
 ---
-- hosts: localhost
+- name: Test clever-cloud-tools role
+  hosts: localhost
   remote_user: root
   roles:
-    - role: diodonfrost.clever-cloud-tools
-
+    - role: diodonfrost.clever_cloud_tools
