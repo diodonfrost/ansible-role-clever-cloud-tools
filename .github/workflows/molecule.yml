@@ -9,7 +9,7 @@ on:
 
 jobs:
   build:
-    name: ${{ matrix.image }}
+    name: ${{ matrix.image }} clever-tools ${{ matrix.clever_tools_version }}
     runs-on: ubuntu-latest
     env:
       docker_namespace: ghcr.io/diodonfrost
@@ -28,6 +28,11 @@ jobs:
           - ubuntu:24.04
           - opensuse:16.0
           - archlinux:latest
+        clever_tools_version:
+          - 5.7.0
+        include:
+          - image: ubuntu:26.04
+            clever_tools_version: latest
 
     steps:
       - name: Checkout repository
@@ -48,9 +53,11 @@ jobs:
         env:
           namespace: ${{ env.docker_namespace }}
           image: ansible-${{ matrix.image }}
+          clever_tools_version: ${{ matrix.clever_tools_version }}
 
       - name: Test Ansible role with check_mode enable
         run: molecule check
         env:
           namespace: ${{ env.docker_namespace }}
           image: ansible-${{ matrix.image }}
+          clever_tools_version: ${{ matrix.clever_tools_version }}
