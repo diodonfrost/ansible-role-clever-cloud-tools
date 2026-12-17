@@ -8,6 +8,7 @@
   ignore_errors: true
   changed_when: false
   failed_when: false
+  check_mode: false
 
 - name: Linux/Unix | Download and extract clever-tools
   ansible.builtin.unarchive:
