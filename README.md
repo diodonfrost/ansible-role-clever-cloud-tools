@@ -7,8 +7,8 @@ This role installs [Clever Cloud CLI tools](https://www.clever-cloud.com/develop
 
 ## Requirements
 
-This role was developed using Ansible 2.10. Backwards compatibility is not guaranteed.
-Use `ansible-galaxy install ansible-role-clever-cloud-tools` to install the role on your system.
+This role requires ansible-core 2.19 or later.
+Use `ansible-galaxy install diodonfrost.clever_cloud_tools` to install the role on your system.
 
 ## Role Variables
 
