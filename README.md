@@ -56,8 +56,8 @@ This role can also install a specific version of clever-tools.
 
 ## Supported Platforms
 
-- Linux (x86_64, aarch64)
-- macOS (x86_64, arm64)
+- Linux (x86_64)
+- macOS (arm64)
 - Windows (x86_64)
 
 ## Local Testing
