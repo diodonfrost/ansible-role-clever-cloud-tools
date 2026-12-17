@@ -1,14 +1,14 @@
 # ansible-role-clever-cloud-tools
 
 [![molecule](https://github.com/diodonfrost/ansible-role-clever-cloud-tools/workflows/molecule/badge.svg)](https://github.com/diodonfrost/ansible-role-clever-cloud-tools/actions)
-[![Ansible Galaxy](https://img.shields.io/badge/galaxy-diodonfrost.clever_cloud_tools-660198.svg)](https://galaxy.ansible.com/diodonfrost/clever_cloud_tools)
+[![Ansible Galaxy](https://img.shields.io/badge/galaxy-diodonfrost.clever--cloud--tools-660198.svg)](https://galaxy.ansible.com/diodonfrost/clever-cloud-tools)
 
 This role installs [Clever Cloud CLI tools](https://www.clever-cloud.com/developers/doc/cli/) on your target host.
 
 ## Requirements
 
 This role requires ansible-core 2.19 or later.
-Use `ansible-galaxy install diodonfrost.clever_cloud_tools` to install the role on your system.
+Use `ansible-galaxy install diodonfrost.clever-cloud-tools` to install the role on your system.
 
 ## Role Variables
 
@@ -39,7 +39,7 @@ This is a sample playbook file for deploying the Ansible Galaxy clever-cloud-too
 - hosts: localhost
   become: true
   roles:
-    - role: diodonfrost.clever_cloud_tools
+    - role: diodonfrost.clever-cloud-tools
 ```
 
 This role can also install a specific version of clever-tools.
@@ -49,7 +49,7 @@ This role can also install a specific version of clever-tools.
 - hosts: localhost
   become: true
   roles:
-    - role: diodonfrost.clever_cloud_tools
+    - role: diodonfrost.clever-cloud-tools
       vars:
         clever_tools_version: "3.9.0"
 ```
