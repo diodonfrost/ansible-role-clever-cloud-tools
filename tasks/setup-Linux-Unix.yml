@@ -13,6 +13,7 @@
   ansible.builtin.unarchive:
     src: "{{ clever_tools_pkg_url }}"
     dest: "{{ clever_tools_path }}"
+    owner: root
     remote_src: true
     extra_opts: ['--strip-components=1']
   when: clever_tools_version not in clever_tools_installed_version.stdout | default('empty')
