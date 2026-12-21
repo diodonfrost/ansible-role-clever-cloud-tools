@@ -4,22 +4,16 @@ on:
   push:
     tags:
       - '*'
+  schedule:
+    - cron: '0 18 * * sun'
 
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - name: Set up Python 3.14
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.14'
-
-      - name: Install ansible-core
-        run: pip install ansible-core
-
+      - name: checkout
+        uses: actions/checkout@v7
       - name: Release to Ansible Galaxy
-        run: >-
-          ansible-galaxy role import
-          --token "${{ secrets.galaxy_api_key }}"
-          --role-name clever-cloud-tools
-          ${{ github.repository_owner }} ${{ github.event.repository.name }}
+        uses: robertdebock/galaxy-action@1.2.1
+        with:
+          galaxy_api_key: ${{ secrets.galaxy_api_key }}
